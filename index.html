@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Not-So Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #000; /* black background */
+    font-family: 'Fredoka One', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .container {
+    width: 90vw;
+    max-width: 400px;
+    aspect-ratio: 1/1; /* square layout */
+    background: linear-gradient(135deg, #00c6ff, #0072ff, #00ffa3); /* teal & blue gradient */
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .page {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+  }
+
+  .page.active {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .page.slide-out-left {
+    transform: translateX(-150%);
+    opacity: 0;
+  }
+
+  .page.slide-out-right {
+    transform: translateX(150%);
+    opacity: 0;
+  }
+
+  p {
+    font-size: 20px;
+    color: #fff; /* white text on gradient */
+    line-height: 1.6;
+  }
+
+  .cute {
+    color: #00fff0; /* teal accent for cute bits */
+    font-size: 22px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #00f0ff, #0072ff);
+    color: #fff;
+    font-family: 'Pacifico', cursive;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  img {
+    max-width: 80%;
+    border-radius: 15px;
+    margin-top: 15px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://drive.google.com/uc?export=download&id=1ZMcYST9P2glOyHmgyAA-b-vG3IYc5zfy" type="audio/mpeg">
+  </audio>
+
+  <!-- Pages -->
+  <div class="page active">
+    <p>It's been 3 months and 3 weeks since we last saw each other 🫶🏽</p>
+    <button onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <div class="page">
+    <p>This proposal isn’t really about plans, it’s about my intentions towards you during your stay 💌</p>
+    <button onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <div class="page">
+    <p>I can't wait to explore the chemistry we already know exists, and act out everything we've said over text 🫦</p>
+    <button onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <div class="page">
+    <p>This visit isn't just about me taking advantage of you 😔 — we can go out, hit the cinema, I can show you around my school, or we can just have fun together</p>
+    <button onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <div class="page">
+    <p>Honestly, I just want to see your face, and maybe sit on it 🤭 <span class="cute">hehe</span></p>
+    <button onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <div class="page">
+    <p class="cute">Soooo.....fine boy, would you like to come?</p>
+    <button onclick="finalResponse('yes')">Yes</button>
+    <button onclick="finalResponse('yesssss')">Yesssss</button>
+  </div>
+
+  <div class="page" id="datePage">
+    <p class="cute">It's a date 🎉</p>
+    <p>Dates: 20–22 February 2026</p>
+    <p class="cute">I’ll send you the mailer in 2 business days with things to bring and all the visit details 🫶🏽</p>
+  </div>
+
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage() {
+  pages[current].classList.add('slide-out-left');
+  setTimeout(() => {
+    pages[current].classList.remove('active', 'slide-out-left');
+    current++;
+    pages[current].classList.add('active');
+  }, 300);
+}
+
+function finalResponse(choice) {
+  pages[current].classList.add('slide-out-left');
+  setTimeout(() => {
+    pages[current].classList.remove('active', 'slide-out-left');
+    document.getElementById('datePage').classList.add('active');
+  }, 300);
+}
+</script>
+
+</body>
+</html>
